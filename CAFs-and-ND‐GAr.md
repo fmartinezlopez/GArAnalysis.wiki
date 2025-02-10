@@ -104,6 +104,37 @@ Make sure to change to this branch before modifying the version string in `CMake
 
 ## 3) Setting up CAFAna
 
+From a fresh terminal, you first need to make sure that the directory where you store your UPS products is appended to the `$PRODUCTS` path:
+```
+export MY_UPS_DIR=/exp/dune/app/users/<your_username>/ups
+export PRODUCTS=$MY_UPS_DIR:$PRODUCTS
+```
+
+The first time you will have to clone CAFAna in your working area. It lives in the `lblpwgtools` repository for historical reasons. Make sure to checkout the `feature/ndgar_cafs` brach, which includes all the latest additions to read ND-GAr CAFs:
+```
+git clone -b feature/ndgar_cafs https://github.com/DUNE/lblpwgtools.git
+export CAFANA_DIR=/exp/dune/app/users/<your_username>/lblpwgtools/CAFAna
+```
+
+Now you need to modify the `duneanaobj` version used in the CAFAna setup. You have to modify the following line in `$CAFANA_DIR/cmake/ups_env_setup.sh`:
+```
+setup duneanaobj vndgar_v3.0 -q e20:prof || exit 1
+```
+Simply change `vndgar_v3.0` to the version number you used to build `duneanaobj`.
+
+At this point, you should be able to build CAFAna (and hopefully don't get any errors):
+```
+cd CAFAna
+./standalone_configure_and_build.sh -r -u -j 4
+```
+If you need to rebuild CAFAna, pass the `-f` flag to force a clean built.
+
+Once CAFAna has been built, you can simply set up the environment by running:
+```
+source $CAFANA_DIR/build/Linux/CAFAnaEnv.sh
+```
+
+In the future, whenever you want to work with CAFAna from an SL7 container you just need to run the following lines:
 ```
 export MY_UPS_DIR=/exp/dune/app/users/<your_username>/ups
 export PRODUCTS=$MY_UPS_DIR:$PRODUCTS
@@ -115,3 +146,4 @@ source $CAFANA_ENV_SETUP
 
 cd $CAFANA_DIR
 ```
+I'd recommend putting this in a setup script that you can run to get your environment ready.
