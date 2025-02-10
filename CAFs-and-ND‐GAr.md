@@ -17,7 +17,7 @@ Notice that, if you're working from a build node (the ones called `dunebuild` as
 -B /cvmfs,/exp,/nashome,/opt,/run/user,/etc/hostname,/etc/hosts,/etc/krb5.conf \
 --ipc --pid /cvmfs/singularity.opensciencegrid.org/fermilab/fnal-dev-sl7:latest
 ```
-## 1) UPS custom builds
+## 1) UPS custom built
 
 First and foremost, from the a DUNE GPVM (inside the SL7 container) run:
 ```
