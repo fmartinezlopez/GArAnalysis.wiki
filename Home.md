@@ -1,3 +1,3 @@
 Welcome to the GArAnalysis wiki!
 
-To get started, check out [[this page|Adding a new module to CAFAna]].
+To get started with CAFs and CAFAna, check out [[this page|CAFs and ND‐GAr]].
