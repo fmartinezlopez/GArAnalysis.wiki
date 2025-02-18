@@ -1,10 +1,10 @@
 Your new `CMakeLists.txt` should look something like this:
 ```
 set(MyModule_implementation_files
-  GArTKIBase.cxx)
+  MyCode.cxx)
 
 set(MyModule_header_files
-  GArTKIBase.h)
+  MyCode.h)
 
 add_library(CAFAnaMyModule SHARED ${MyModule_implementation_files})
 target_link_libraries(CAFAnaMyModule
